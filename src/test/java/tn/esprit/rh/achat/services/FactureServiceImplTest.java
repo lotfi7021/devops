@@ -258,7 +258,7 @@ class FactureServiceImplTest {
 
         factureService.cancelFacture(1L);
 
-        assertTrue(Boolean.TRUE.equals(f.getArchivee()));
+        assertEquals(Boolean.TRUE, f.getArchivee());
         verify(factureRepository).save(f);
     }
 

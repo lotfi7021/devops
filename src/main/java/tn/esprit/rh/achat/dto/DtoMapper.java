@@ -31,7 +31,7 @@ public final class DtoMapper {
     private DtoMapper() {}
 
     private static <T> List<T> getList(List<T> values) {
-        return values == null ? new ArrayList<T>() : values;
+        return values == null ? new ArrayList<>() : values;
     }
 
     public static CategorieProduitDto toDto(CategorieProduit entity) {
@@ -173,7 +173,7 @@ public final class DtoMapper {
         dto.setCategorieFournisseur(entity.getCategorieFournisseur());
         dto.setDetailFournisseur(toDto(entity.getDetailFournisseur()));
 
-        List<Long> secteurIds = new ArrayList<Long>();
+        List<Long> secteurIds = new ArrayList<>();
         if (entity.getSecteurActivites() != null) {
             for (SecteurActivite secteur : entity.getSecteurActivites()) {
                 secteurIds.add(secteur.getIdSecteurActivite());
@@ -198,7 +198,7 @@ public final class DtoMapper {
             entity.setDetailFournisseur(detail);
         }
 
-        Set<SecteurActivite> secteurs = new HashSet<SecteurActivite>();
+        Set<SecteurActivite> secteurs = new HashSet<>();
         for (Long id : getList(dto.getSecteurActiviteIds())) {
             if (id != null) {
                 SecteurActivite secteur = new SecteurActivite();
@@ -278,7 +278,7 @@ public final class DtoMapper {
         dto.setFournisseurId(entity.getFournisseur() == null
                 ? null : entity.getFournisseur().getIdFournisseur());
 
-        List<DetailFactureDto> details = new ArrayList<DetailFactureDto>();
+        List<DetailFactureDto> details = new ArrayList<>();
         if (entity.getDetailsFacture() != null) {
             for (DetailFacture detail : entity.getDetailsFacture()) {
                 details.add(toDto(detail));
@@ -306,7 +306,7 @@ public final class DtoMapper {
             entity.setFournisseur(fournisseur);
         }
 
-        Set<DetailFacture> details = new HashSet<DetailFacture>();
+        Set<DetailFacture> details = new HashSet<>();
         for (DetailFactureDto detailDto : getList(dto.getDetailsFacture())) {
             DetailFacture detail = toEntity(detailDto);
             if (detail != null) {
