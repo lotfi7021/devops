@@ -2,7 +2,6 @@ package tn.esprit.rh.achat.services;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import tn.esprit.rh.achat.entities.Produit;
@@ -11,7 +10,6 @@ import tn.esprit.rh.achat.repositories.CategorieProduitRepository;
 import tn.esprit.rh.achat.repositories.ProduitRepository;
 import tn.esprit.rh.achat.repositories.StockRepository;
 
-import javax.transaction.Transactional;
 import java.util.List;
 
 @Service
@@ -28,7 +26,7 @@ public class ProduitServiceImpl implements IProduitService {
 	public List<Produit> retrieveAllProduits() {
 		List<Produit> produits = (List<Produit>) produitRepository.findAll();
 		for (Produit produit : produits) {
-			log.info(" Produit : " + produit);
+			log.info(" Produit : {}", produit);
 		}
 		return produits;
 	}
@@ -79,7 +77,7 @@ public class ProduitServiceImpl implements IProduitService {
 	@Override
 	public Produit retrieveProduit(Long produitId) {
 		Produit produit = produitRepository.findById(produitId).orElse(null);
-		log.info("produit :" + produit);
+		log.info("produit : {}", produit);
 		return produit;
 	}
 

@@ -2,7 +2,6 @@ package tn.esprit.rh.achat.services;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.esprit.rh.achat.entities.Stock;
 import tn.esprit.rh.achat.repositories.StockRepository;
@@ -24,7 +23,7 @@ public class StockServiceImpl implements IStockService {
 		log.info("In method retrieveAllStocks");
 		List<Stock> stocks = (List<Stock>) stockRepository.findAll();
 		for (Stock stock : stocks) {
-			log.info(" Stock : " + stock);
+			log.info(" Stock : {}", stock);
 		}
 		log.info("out of method retrieveAllStocks");
 		return stocks;
@@ -67,7 +66,7 @@ public class StockServiceImpl implements IStockService {
 		Stock stock = stockRepository.findById(stockId).orElse(null);
 		log.info("out of method retrieveStock");
 		long elapsedTime = System.currentTimeMillis() - start;
-		log.info("Method execution time: " + elapsedTime + " milliseconds.");
+		log.info("Method execution time: {} milliseconds.", elapsedTime);
 
 		return stock;
 	}
@@ -86,7 +85,7 @@ public class StockServiceImpl implements IStockService {
 					+ " inférieur à la quantité minimale a ne pas dépasser de " + stocksEnRouge.get(i).getQteMin()
 					+ newLine;
 		}
-		log.info(finalMessage);
+		log.info("{}", finalMessage);
 		return finalMessage;
 	}
 
